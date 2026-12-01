@@ -1,0 +1,18 @@
+﻿@model Service
+
+@{
+    ViewData["Title"] = "Nuevo servicio";
+}
+
+<h1 class="h3 mb-4">Nuevo servicio</h1>
+
+<form asp-action="Create">
+    <partial name="_Form" model="Model" />
+
+    <button type="submit" class="btn btn-primary">Guardar</button>
+    <a asp-action="Index" class="btn btn-outline-secondary">Cancelar</a>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
