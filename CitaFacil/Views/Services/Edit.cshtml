@@ -1,0 +1,20 @@
+﻿@model Service
+
+@{
+    ViewData["Title"] = "Editar servicio";
+}
+
+<h1 class="h3 mb-4">Editar servicio</h1>
+
+<form asp-action="Edit">
+    <input type="hidden" asp-for="Id" />
+
+    <partial name="_Form" model="Model" />
+
+    <button type="submit" class="btn btn-primary">Guardar cambios</button>
+    <a asp-action="Index" class="btn btn-outline-secondary">Cancelar</a>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

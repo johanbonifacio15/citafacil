@@ -1,0 +1,61 @@
+﻿@model Customer
+
+@{
+    ViewData["Title"] = Model.FullName;
+}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h1 class="h3 mb-0">@Model.FullName</h1>
+
+    <div>
+        <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-outline-primary">Editar</a>
+        <a asp-action="Index" class="btn btn-outline-secondary">Volver</a>
+    </div>
+</div>
+
+<div class="card mb-4">
+    <div class="card-body">
+        <dl class="row mb-0">
+            <dt class="col-sm-3">Teléfono</dt>
+            <dd class="col-sm-9">@Model.Phone</dd>
+
+            <dt class="col-sm-3">Correo</dt>
+            <dd class="col-sm-9 mb-0">@(Model.Email ?? "—")</dd>
+        </dl>
+    </div>
+</div>
+
+<h2 class="h5 mb-3">Historial de citas</h2>
+
+@if (!Model.Appointments.Any())
+{
+    <p class="text-muted">Este cliente aún no tiene citas.</p>
+}
+else
+{
+    <div class="table-responsive">
+        <table class="table align-middle">
+            <thead>
+                <tr>
+                    <th>Fecha y hora</th>
+                    <th>Servicio</th>
+                    <th>Estado</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var appointment in Model.Appointments.OrderByDescending(a => a.StartTime))
+                {
+                    <tr>
+                        <td>@appointment.StartTime.ToString("dd/MM/yyyy hh:mm tt")</td>
+                        <td>@appointment.Service.Name</td>
+                        <td>
+                            <span class="badge @appointment.Status.ToBadgeClass()">
+                                @appointment.Status.ToLabel()
+                            </span>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+}
