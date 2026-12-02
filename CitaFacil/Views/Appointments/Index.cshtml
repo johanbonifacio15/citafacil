@@ -10,14 +10,14 @@
     <a asp-action="Create" class="btn btn-primary">Nueva cita</a>
 </div>
 
-<div class="mb-3">
+<div class="d-flex flex-wrap gap-2 mb-3">
     <a asp-action="Index"
-       class="btn btn-sm @(selected == null ? "btn-dark" : "btn-outline-dark")">Todas</a>
+       class="btn btn-sm rounded-pill @(selected == null ? "btn-primary" : "btn-outline-secondary")">Todas</a>
 
     @foreach (var status in Enum.GetValues<AppointmentStatus>())
     {
         <a asp-action="Index" asp-route-status="@status"
-           class="btn btn-sm @(selected == status ? "btn-dark" : "btn-outline-dark")">@status.ToLabel()</a>
+           class="btn btn-sm rounded-pill @(selected == status ? "btn-primary" : "btn-outline-secondary")">@status.ToLabel()</a>
     }
 </div>
 

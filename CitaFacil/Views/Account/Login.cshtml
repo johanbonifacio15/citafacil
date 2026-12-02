@@ -8,7 +8,11 @@
     <div class="col-md-6 col-lg-4">
         <div class="card shadow-sm">
             <div class="card-body p-4">
-                <h1 class="h4 mb-4 text-center">Iniciar sesión</h1>
+                <div class="text-center mb-4">
+                    <div class="brand-mark brand-mark--lg mx-auto mb-3">C</div>
+                    <h1 class="h4 mb-1">Iniciar sesión</h1>
+                    <p class="text-muted mb-0">Accede a tu agenda de citas</p>
+                </div>
 
                 <form asp-action="Login" asp-route-returnUrl="@ViewData["ReturnUrl"]">
                     <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
