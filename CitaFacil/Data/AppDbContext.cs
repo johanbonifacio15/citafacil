@@ -14,7 +14,7 @@ public class AppDbContext : IdentityDbContext<IdentityUser>
     public DbSet<Service> Services { get; set; } = null!;
     public DbSet<Customer> Customers { get; set; } = null!;
     public DbSet<Appointment> Appointments { get; set; } = null!;
-
+    public DbSet<BusinessSettings> Settings { get; set; } = null!;
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
         base.OnModelCreating(modelBuilder);
@@ -39,5 +39,12 @@ public class AppDbContext : IdentityDbContext<IdentityUser>
             .WithMany(s => s.Appointments)
             .HasForeignKey(a => a.ServiceId)
             .OnDelete(DeleteBehavior.Restrict);
+        modelBuilder.Entity<BusinessSettings>().HasData(new BusinessSettings
+        {
+            Id = 1,
+            BusinessName = "Mi negocio",
+            OpenTime = new TimeOnly(9, 0),
+            CloseTime = new TimeOnly(17, 0)
+        });
     }
 }

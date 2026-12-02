@@ -60,6 +60,39 @@ namespace CitaFacil.Migrations
                     b.ToTable("Appointments");
                 });
 
+            modelBuilder.Entity("CitaFacil.Models.BusinessSettings", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("BusinessName")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("nvarchar(100)");
+
+                    b.Property<TimeOnly>("CloseTime")
+                        .HasColumnType("time");
+
+                    b.Property<TimeOnly>("OpenTime")
+                        .HasColumnType("time");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("Settings");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            BusinessName = "Mi negocio",
+                            CloseTime = new TimeOnly(17, 0, 0),
+                            OpenTime = new TimeOnly(9, 0, 0)
+                        });
+                });
+
             modelBuilder.Entity("CitaFacil.Models.Customer", b =>
                 {
                     b.Property<int>("Id")

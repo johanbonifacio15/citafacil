@@ -1,0 +1,48 @@
+﻿@model BusinessSettings
+
+@{
+    ViewData["Title"] = "Configuración";
+}
+
+<h1 class="h3 mb-4">Configuración</h1>
+
+<partial name="_SettingsNav" />
+
+<div class="row">
+    <div class="col-lg-6">
+        <form asp-action="Index">
+            <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+            <div class="mb-3">
+                <label asp-for="BusinessName" class="form-label"></label>
+                <input asp-for="BusinessName" class="form-control" />
+                <span asp-validation-for="BusinessName" class="text-danger"></span>
+            </div>
+
+            <div class="row">
+                <div class="col-md-6 mb-3">
+                    <label asp-for="OpenTime" class="form-label"></label>
+                    <input asp-for="OpenTime" type="time" class="form-control" />
+                    <span asp-validation-for="OpenTime" class="text-danger"></span>
+                </div>
+
+                <div class="col-md-6 mb-3">
+                    <label asp-for="CloseTime" class="form-label"></label>
+                    <input asp-for="CloseTime" type="time" class="form-control" />
+                    <span asp-validation-for="CloseTime" class="text-danger"></span>
+                </div>
+            </div>
+
+            <div class="form-text mb-4">
+                Las citas nuevas solo se pueden agendar dentro de este horario.
+                Las citas que ya existen no se modifican.
+            </div>
+
+            <button type="submit" class="btn btn-primary">Guardar cambios</button>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
