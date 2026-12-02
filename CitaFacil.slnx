@@ -1,3 +1,4 @@
 <Solution>
+  <Project Path="CitaFacil.Tests/CitaFacil.Tests.csproj" />
   <Project Path="CitaFacil/CitaFacil.csproj" />
 </Solution>
