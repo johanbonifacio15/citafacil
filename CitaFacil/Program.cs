@@ -1,5 +1,6 @@
 using CitaFacil.Data;
 using CitaFacil.Services;
+using CitaFacil.Validation;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc.Authorization;
@@ -14,9 +15,11 @@ builder.Services
     .AddIdentity<IdentityUser, IdentityRole>(options =>
     {
         options.Password.RequiredLength = 8;
+        options.Password.RequireNonAlphanumeric = false;
         options.User.RequireUniqueEmail = true;
     })
-    .AddEntityFrameworkStores<AppDbContext>();
+    .AddEntityFrameworkStores<AppDbContext>()
+    .AddErrorDescriber<SpanishIdentityErrorDescriber>();
 
 builder.Services.ConfigureApplicationCookie(options =>
 {
@@ -42,7 +45,11 @@ builder.Services.AddControllersWithViews(options =>
 
 var app = builder.Build();
 
-await DbSeeder.SeedAsync(app.Services);
+using (var scope = app.Services.CreateScope())
+{
+    var context = scope.ServiceProvider.GetRequiredService<AppDbContext>();
+    await context.Database.MigrateAsync();
+}
 
 if (!app.Environment.IsDevelopment())
 {
