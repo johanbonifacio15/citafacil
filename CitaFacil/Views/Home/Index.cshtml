@@ -1,8 +1,90 @@
-﻿@{
-    ViewData["Title"] = "Home Page";
+﻿@model DashboardViewModel
+
+@{
+    ViewData["Title"] = "Inicio";
 }
 
-<div class="text-center">
-    <h1 class="display-4">Welcome</h1>
-    <p>Learn about <a href="https://learn.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
+<h1 class="h3 mb-4">Resumen</h1>
+
+<div class="row g-3 mb-5">
+    <div class="col-6 col-lg-3">
+        <div class="card h-100">
+            <div class="card-body">
+                <div class="text-muted small">Citas de hoy</div>
+                <div class="display-6 fw-semibold">@Model.TodayAppointments</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-6 col-lg-3">
+        <div class="card h-100">
+            <div class="card-body">
+                <div class="text-muted small">Pendientes</div>
+                <div class="display-6 fw-semibold">@Model.PendingAppointments</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-6 col-lg-3">
+        <div class="card h-100">
+            <div class="card-body">
+                <div class="text-muted small">Completadas</div>
+                <div class="display-6 fw-semibold">@Model.CompletedAppointments</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-6 col-lg-3">
+        <div class="card h-100">
+            <div class="card-body">
+                <div class="text-muted small">Total de citas</div>
+                <div class="display-6 fw-semibold">@Model.TotalAppointments</div>
+            </div>
+        </div>
+    </div>
 </div>
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h2 class="h5 mb-0">Próximas citas</h2>
+    <a asp-controller="Appointments" asp-action="Index" class="text-decoration-none">Ver todas</a>
+</div>
+
+@if (!Model.UpcomingAppointments.Any())
+{
+    <p class="text-muted">No hay citas próximas.</p>
+}
+else
+{
+    <div class="table-responsive">
+        <table class="table align-middle">
+            <thead>
+                <tr>
+                    <th>Fecha y hora</th>
+                    <th>Cliente</th>
+                    <th>Servicio</th>
+                    <th>Estado</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var appointment in Model.UpcomingAppointments)
+                {
+                    <tr>
+                        <td>
+                            <div class="fw-semibold">@appointment.StartTime.ToString("dd/MM/yyyy")</div>
+                            <div class="text-muted small">
+                                @appointment.StartTime.ToString("hh:mm tt") – @appointment.EndTime.ToString("hh:mm tt")
+                            </div>
+                        </td>
+                        <td>@appointment.Customer.FullName</td>
+                        <td>@appointment.Service.Name</td>
+                        <td>
+                            <span class="badge @appointment.Status.ToBadgeClass()">
+                                @appointment.Status.ToLabel()
+                            </span>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+}
