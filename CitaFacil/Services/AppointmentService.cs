@@ -1,19 +1,20 @@
 ﻿using CitaFacil.Data;
 using CitaFacil.Models;
 using Microsoft.EntityFrameworkCore;
-using Microsoft.Extensions.Options;
+using System.Runtime;
 
 namespace CitaFacil.Services;
 
 public class AppointmentService : IAppointmentService
 {
     private readonly AppDbContext _context;
-    private readonly BusinessHoursOptions _hours;
+    private readonly IBusinessSettingsService _settings;
 
-    public AppointmentService(AppDbContext context, IOptions<BusinessHoursOptions> hours)
+
+    public AppointmentService(AppDbContext context, IBusinessSettingsService settings)
     {
         _context = context;
-        _hours = hours.Value;
+        _settings = settings;
     }
 
     public async Task<ServiceResult> CreateAsync(
@@ -132,8 +133,9 @@ public class AppointmentService : IAppointmentService
         var end = start.AddMinutes(service.DurationMinutes);
 
         // La cita debe empezar y terminar dentro del horario especificado
-        var opens = start.Date + _hours.Open;
-        var closes = start.Date + _hours.Close;
+        var settings = await _settings.GetAsync();
+        var opens = start.Date + settings.OpenTime.ToTimeSpan();
+        var closes = start.Date + settings.CloseTime.ToTimeSpan();
 
         if (start < opens || end > closes)
         {

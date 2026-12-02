@@ -29,8 +29,7 @@ builder.Services.ConfigureApplicationCookie(options =>
     options.SlidingExpiration = true;
 });
 
-builder.Services.Configure<BusinessHoursOptions>(
-    builder.Configuration.GetSection("BusinessHours"));
+builder.Services.AddScoped<IBusinessSettingsService, BusinessSettingsService>();
 
 builder.Services.AddScoped<IAppointmentService, AppointmentService>();
 
