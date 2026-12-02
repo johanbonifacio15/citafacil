@@ -2,7 +2,17 @@
 @inject IBusinessSettingsService SettingsService
 
 @{
-    var businessSettings = await SettingsService.GetAsync();
+    var isAuthenticated = User.Identity?.IsAuthenticated == true;
+    var currentController = ViewContext.RouteData.Values["controller"]?.ToString();
+
+    // Sin sesión se muestra el nombre del producto; con sesión, el del negocio
+    var brandName = "CitaFacil";
+
+    if (isAuthenticated)
+    {
+        var businessSettings = await SettingsService.GetAsync();
+        brandName = businessSettings.BusinessName;
+    }
 }
 <!DOCTYPE html>
 <html lang="en">
@@ -15,33 +25,43 @@
     <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
     <link rel="stylesheet" href="~/CitaFacil.styles.css" asp-append-version="true" />
 </head>
-<body>
+<body class="d-flex flex-column min-vh-100">
     <header>
-        <nav class="navbar navbar-expand-sm navbar-toggleable-sm navbar-light bg-white border-bottom box-shadow mb-3">
-            <div class="container-fluid">
-                <a class="navbar-brand" asp-area="" asp-controller="Home" asp-action="Index">@businessSettings.BusinessName</a>
-                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target=".navbar-collapse" aria-controls="navbarSupportedContent"
-                        aria-expanded="false" aria-label="Toggle navigation">
+        <nav class="navbar navbar-expand-sm app-navbar">
+            <div class="container">
+                <a class="navbar-brand" asp-area="" asp-controller="Home" asp-action="Index">
+                    <span class="brand-mark">@(char.ToUpper(brandName.FirstOrDefault('C')))</span>
+                    @brandName
+                </a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+                        data-bs-target=".navbar-collapse" aria-expanded="false"
+                        aria-label="Mostrar u ocultar el menú">
                     <span class="navbar-toggler-icon"></span>
                 </button>
-                <div class="navbar-collapse collapse d-sm-inline-flex justify-content-between">
+
+                <div class="navbar-collapse collapse justify-content-between">
                     @if (User.Identity?.IsAuthenticated == true)
                     {
-                        <ul class="navbar-nav flex-grow-1">
+                        <ul class="navbar-nav flex-grow-1 gap-1 ms-sm-3">
                             <li class="nav-item">
-                                <a class="nav-link text-dark" asp-controller="Home" asp-action="Index">Inicio</a>
+                                <a class="nav-link @(currentController == "Home" ? "active" : "")"
+                                   asp-controller="Home" asp-action="Index">Inicio</a>
                             </li>
                             <li class="nav-item">
-                                <a class="nav-link text-dark" asp-controller="Appointments" asp-action="Index">Citas</a>
+                                <a class="nav-link @(currentController == "Appointments" ? "active" : "")"
+                                   asp-controller="Appointments" asp-action="Index">Citas</a>
                             </li>
                             <li class="nav-item">
-                                <a class="nav-link text-dark" asp-controller="Services" asp-action="Index">Servicios</a>
+                                <a class="nav-link @(currentController == "Services" ? "active" : "")"
+                                   asp-controller="Services" asp-action="Index">Servicios</a>
                             </li>
                             <li class="nav-item">
-                                <a class="nav-link text-dark" asp-controller="Customers" asp-action="Index">Clientes</a>
+                                <a class="nav-link @(currentController == "Customers" ? "active" : "")"
+                                   asp-controller="Customers" asp-action="Index">Clientes</a>
                             </li>
                             <li class="nav-item">
-                                <a class="nav-link text-dark" asp-controller="Settings" asp-action="Index">Configuración</a>
+                                <a class="nav-link @(currentController == "Settings" ? "active" : "")"
+                                   asp-controller="Settings" asp-action="Index">Configuración</a>
                             </li>
                         </ul>
 
@@ -53,8 +73,9 @@
             </div>
         </nav>
     </header>
-    <div class="container">
-        <main role="main" class="pb-3">
+
+    <div class="container flex-grow-1 py-4">
+        <main role="main">
             @if (TempData["Success"] != null)
             {
                 <div class="alert alert-success">@TempData["Success"]</div>
@@ -69,9 +90,9 @@
         </main>
     </div>
 
-    <footer class="border-top footer text-muted">
+    <footer class="app-footer">
         <div class="container">
-            &copy; 2026 - CitaFacil - <a asp-area="" asp-controller="Home" asp-action="Privacy">Privacy</a>
+            &copy; @DateTime.Now.Year - CitaFacil
         </div>
     </footer>
     <script src="~/lib/jquery/dist/jquery.min.js"></script>

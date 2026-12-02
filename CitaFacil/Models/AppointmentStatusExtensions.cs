@@ -11,13 +11,12 @@ public static class AppointmentStatusExtensions
         AppointmentStatus.Cancelled => "Cancelada",
         _ => status.ToString()
     };
-
     public static string ToBadgeClass(this AppointmentStatus status) => status switch
     {
-        AppointmentStatus.Pending => "text-bg-warning",
-        AppointmentStatus.Confirmed => "text-bg-primary",
-        AppointmentStatus.Completed => "text-bg-success",
-        AppointmentStatus.Cancelled => "text-bg-secondary",
-        _ => "text-bg-light"
+        AppointmentStatus.Pending => "badge-soft-amber",
+        AppointmentStatus.Confirmed => "badge-soft-blue",
+        AppointmentStatus.Completed => "badge-soft-green",
+        AppointmentStatus.Cancelled => "badge-soft-gray",
+        _ => "badge-soft-gray"
     };
 }

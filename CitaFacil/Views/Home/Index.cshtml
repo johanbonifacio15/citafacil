@@ -4,41 +4,42 @@
     ViewData["Title"] = "Inicio";
 }
 
-<h1 class="h3 mb-4">Resumen</h1>
+<h1 class="h3 mb-1">Resumen</h1>
+<p class="text-muted mb-4">Así va la agenda de tu negocio.</p>
 
 <div class="row g-3 mb-5">
     <div class="col-6 col-lg-3">
-        <div class="card h-100">
+        <div class="card stat-card stat-card--today h-100">
             <div class="card-body">
-                <div class="text-muted small">Citas de hoy</div>
-                <div class="display-6 fw-semibold">@Model.TodayAppointments</div>
+                <div class="stat-label">Citas de hoy</div>
+                <div class="stat-value">@Model.TodayAppointments</div>
             </div>
         </div>
     </div>
 
     <div class="col-6 col-lg-3">
-        <div class="card h-100">
+        <div class="card stat-card stat-card--pending h-100">
             <div class="card-body">
-                <div class="text-muted small">Pendientes</div>
-                <div class="display-6 fw-semibold">@Model.PendingAppointments</div>
+                <div class="stat-label">Pendientes</div>
+                <div class="stat-value">@Model.PendingAppointments</div>
             </div>
         </div>
     </div>
 
     <div class="col-6 col-lg-3">
-        <div class="card h-100">
+        <div class="card stat-card stat-card--completed h-100">
             <div class="card-body">
-                <div class="text-muted small">Completadas</div>
-                <div class="display-6 fw-semibold">@Model.CompletedAppointments</div>
+                <div class="stat-label">Completadas</div>
+                <div class="stat-value">@Model.CompletedAppointments</div>
             </div>
         </div>
     </div>
 
     <div class="col-6 col-lg-3">
-        <div class="card h-100">
+        <div class="card stat-card stat-card--total h-100">
             <div class="card-body">
-                <div class="text-muted small">Total de citas</div>
-                <div class="display-6 fw-semibold">@Model.TotalAppointments</div>
+                <div class="stat-label">Total de citas</div>
+                <div class="stat-value">@Model.TotalAppointments</div>
             </div>
         </div>
     </div>
